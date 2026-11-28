@@ -28,7 +28,7 @@ void main(String[] args) {
     save(entries);
 }
 
-// Saves the new entries that the user inputs
+// Saves the new entries that the user inputs in watchtimes.txt
 void save(ArrayList<WatchEntry> entries) {
     try (PrintWriter out = new PrintWriter(new FileWriter("watchtimes.txt"))) {
         for (int j = 0; j < entries.size(); j++) {
@@ -61,7 +61,7 @@ double weeklyTotal(ArrayList<WatchEntry> entries, LocalDate start) {
     LocalDate end = start.plusDays(7);
     double total = 0;
     for (int j  = 0; j < entries.size(); j++) {
-        // Checks that entry isn't before the start of the week and is before the end
+        // Checks that entry is within specified week
         if (!entries.get(j).getDate().isBefore(start) && entries.get(j).getDate().isBefore(end)) {
             total += entries.get(j).getHours();
         }
