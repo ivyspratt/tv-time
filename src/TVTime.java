@@ -55,3 +55,16 @@ ArrayList<WatchEntry> load() {
     }
     return entries;
 }
+
+// Calculates the weekly total from the start date, Monday
+double weeklyTotal(ArrayList<WatchEntry> entries, LocalDate start) {
+    LocalDate end = start.plusDays(7);
+    double total = 0;
+    for (int j  = 0; j < entries.size(); j++) {
+        // Checks that entry isn't before the start of the week and is before the end
+        if (!entries.get(j).getDate().isBefore(start) && entries.get(j).getDate().isBefore(end)) {
+            total += entries.get(j).getHours();
+        }
+    }
+    return total;
+}
