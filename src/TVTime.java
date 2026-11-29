@@ -11,7 +11,7 @@ import java.lang.IO;
 void main(String[] args) {
     ArrayList<WatchEntry> entries = load();
 
-    IO.println("Enter your watch times in hours (type 'report' for stats, type 'done' when finished)\n");
+    IO.println("Enter your watch times in hours (type 'report' for stats, type 'clear' to clear stats, type 'done' when finished)\n");
 
     while (true) {
         String line = IO.readln("");
@@ -20,6 +20,17 @@ void main(String[] args) {
         }
         if (line.equalsIgnoreCase("report")) {
             weeklyReport(entries, LocalDate.now().with(DayOfWeek.MONDAY));
+            continue;
+        }
+        if (line.equalsIgnoreCase("clear")) {
+            String clear = IO.readln("Are you sure you want to clear? Type yes to confirm.");
+            if (clear != null && clear.equalsIgnoreCase("yes")) {
+                entries.clear();
+                save(entries);
+                IO.println("All entries cleared");
+            } else {
+                IO.println("Cancelled");
+            }
             continue;
         }
         try {
