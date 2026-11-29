@@ -11,16 +11,24 @@ import java.lang.IO;
 void main(String[] args) {
     ArrayList<WatchEntry> entries = load();
 
-    IO.println("Enter your watch times in hours (type 'done' when finished)\n");
+    IO.println("Enter your watch times in hours (type 'report' for stats, type 'done' when finished)\n");
 
     while (true) {
         String line = IO.readln("");
-        if (line.equalsIgnoreCase("done") || line == null) {
+        if (line == null || line.equalsIgnoreCase("done")) {
             break;
+        }
+        if (line.equalsIgnoreCase("report")) {
+            weeklyReport(entries, LocalDate.now().with(DayOfWeek.MONDAY));
+            continue;
         }
         try {
             double time = Double.parseDouble(line);
-            entries.add(new WatchEntry(LocalDate.now(), time));
+            if (time >= 0) {
+                entries.add(new WatchEntry(LocalDate.now(), time));
+            } else {
+                IO.println("Please enter a valid number.\n");
+            }
         } catch (NumberFormatException e) {
             IO.println("Please enter a valid number.\n");
         }
@@ -67,4 +75,12 @@ double weeklyTotal(ArrayList<WatchEntry> entries, LocalDate start) {
         }
     }
     return total;
+}
+
+void weeklyReport(ArrayList<WatchEntry> entries, LocalDate start) {
+    double weeklyTotal = weeklyTotal(entries, start);
+
+    IO.println("Week of: " + start);
+    IO.println("Total watched: " + weeklyTotal + "hours");
+    IO.println("Daily Average: " + String.format("%.2f", weeklyTotal/7) + "hours");
 }
