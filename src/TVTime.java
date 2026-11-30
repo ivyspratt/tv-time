@@ -6,7 +6,7 @@ import java.io.FileWriter;
 import java.io.PrintWriter;
 import java.io.BufferedReader;
 import java.util.ArrayList;
-import java.lang.IO;
+import java.time.DayOfWeek;
 
 void main(String[] args) {
     ArrayList<WatchEntry> entries = load();
@@ -23,8 +23,8 @@ void main(String[] args) {
             continue;
         }
         if (line.equalsIgnoreCase("clear")) {
-            String clear = IO.readln("Are you sure you want to clear? Type yes to confirm.\n");
-            if (clear != null && clear.equalsIgnoreCase("yes")) {
+            String confirm = IO.readln("Are you sure you want to clear? Type yes to confirm.\n");
+            if (confirm != null && confirm.equalsIgnoreCase("yes")) {
                 entries.clear();
                 save(entries);
                 IO.println("All entries cleared");
@@ -47,6 +47,7 @@ void main(String[] args) {
             double time = Double.parseDouble(line);
             if (time >= 0) {
                 entries.add(new WatchEntry(LocalDate.now(), time));
+                save(entries);
             } else {
                 IO.println("Please enter a valid number.\n");
             }
@@ -54,7 +55,6 @@ void main(String[] args) {
             IO.println("Please enter a valid number.\n");
         }
     }
-    save(entries);
 }
 
 // Saves the new entries that the user inputs in watchtimes.txt
@@ -68,17 +68,21 @@ void save(ArrayList<WatchEntry> entries) {
     }
 }
 
-// Loads the previous entries entered
+// Loads the previous entries entered, holds every entry
 ArrayList<WatchEntry> load() {
     ArrayList<WatchEntry> entries = new ArrayList<>();
     try (BufferedReader in = new BufferedReader(new FileReader("watchtimes.txt"))) {
         String line = "";
         while ((line = in.readLine()) != null) {
-            String[] entry = line.split(","); // Formatted like 'date, time'
-            entries.add(new WatchEntry(LocalDate.parse(entry[0]), Double.parseDouble(entry[1])));
+            String[] entry = line.split(","); // Formatted like 'date,time'
+            try {
+                entries.add(new WatchEntry(LocalDate.parse(entry[0]), Double.parseDouble(entry[1])));
+            } catch (Exception ex) {
+                //Skips a bad line
+            }
         }
     } catch (FileNotFoundException ex) {
-        ex.printStackTrace();
+        // On the first run where there's no saved file, starting with an empty list
     } catch (IOException e) {
         IO.println("Could not load file.");
     }
@@ -99,9 +103,9 @@ double weeklyTotal(ArrayList<WatchEntry> entries, LocalDate start) {
 }
 
 void weeklyReport(ArrayList<WatchEntry> entries, LocalDate start) {
-    double weeklyTotal = weeklyTotal(entries, start);
+    double total  = weeklyTotal(entries, start);
 
     IO.println("Week of: " + start);
-    IO.println("Total watched: " + weeklyTotal + "hours");
-    IO.println("Daily Average: " + String.format("%.2f", weeklyTotal/7) + "hours");
+    IO.println("Total watched: " + total + " hours");
+    IO.println("Daily Average: " + String.format("%.2f", total/7) + " hours");
 }
