@@ -23,7 +23,7 @@ Requires JDK 25 or later
 
 1. Clone the repo:
    
-   git clone https://github.com/ivyspratt/tv-time.git
+   git clone https://github.com/ivyspratt/tv-time
    
    cd tv-time
 4. Compile and run from the repo root:
