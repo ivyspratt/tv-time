@@ -22,9 +22,12 @@ I want to build a program where the user can import all their hours they've watc
 Requires JDK 25 or later
 
 1. Clone the repo:
+   
    git clone https://github.com/ivyspratt/tv-time.git
+   
    cd tv-time
-2. Compile and run from the repo root:
+4. Compile and run from the repo root:
+   
    java src/TVTime.java
 
 ## Example Input & Output
