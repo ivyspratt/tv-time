@@ -29,11 +29,16 @@ Requires JDK 25 or later
 
 ## Example Input & Output
 `report`: stats for the current week (starting on Monday)
+
 `week`: Stats for any past week (enter date as yyyy-mm-dd)
+
 `clear`: Deletes all entries from every week
+
 `done`: Saves and quits
 
+
 The user's watch time data is stored in `watchtimes.txt` which is made on the first run.
+
 To test `week`, add a line to `watchtimes.txt` following the yyyy-mm-dd format.
 
 ## Roadmap
